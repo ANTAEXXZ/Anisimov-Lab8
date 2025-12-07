@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reset.css">
+    <script defer src="script.js"></script>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  <style>
+    @keyframes Anim {
+        0% {
+            width: 0%;
+        }
+        100% {
+            width: 100%;
+        }
+    }
+    .anim {
+        overflow: hidden;
+        white-space: nowrap;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: Anim 5s linear 4s forwards;
+        width: 0;
+
+    }
+  </style>
+</head>
+<body>
+    <section class="header">
+        <div class="container">
+            <div>
+                <img src="img/logo.png" alt="Logo">
+            </div>
+            <div class="header-content">
+                <div class="header-text animate__animated animate__backInDown">
+                    <h1 class="header-title">
+                        С помощью нас вы сможете создать то, о чем <span class="header-span">желаете!</span>
+                    </h1>
+                    <p class="header-description">
+                        Наши возможности + опыт позволит Вам достичь огромного успеха. Мы верим в вас! И знаем это на все 100%. Вас не остановить!
+                    </p>
+                    <button type="button" class="formore-button animate__animated animate__rubberBand animate__infinite animate__slower animate-delay-1.5s">Узнать больше...</button>
+                </div>
+                <div class="header-img animate__animated animate__pulse animate__repeat-3 animate__delay-1s">
+                    <img class="header-img" src="img/header-img.png" alt="Header Image">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="header1">
+        <div class="container">
+            <h2 class="header-title1 anim">
+                Что Вам необходимо?
+            </h2>
+            <div class="block">
+                <div class="block-item">
+                    <img src="img/f3.png" alt="Pencil and Ruler">
+                    <h3 class="block-item-title">
+                        Первый блок
+                    </h3>
+                    <p class="block-item-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    </p>
+                </div>
+                <div class="block-item">
+                    <img src="img/f4.png" alt="Ballopn">
+                    <h3 class="block-item-title">
+                        Второй блок
+                    </h3>
+                    <p class="block-item-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit?
+                    </p>
+                </div>
+                <div class="block-item">
+                    <img src="img/f5.png" alt="Flag">
+                    <h3 class="block-item-title">
+                        Третий блок
+                    </h3>
+                    <p class="block-item-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <button class="toggle-button" onclick="toggleForm()">
+        Скрыть/Показать форму
+    </button>
+    <section class="header4">  
+        <div class="container">
+            <h2 class="header-title2 anim">
+                Форма заказа продукта или услуги
+            </h2>
+            <div class="text-group">
+                <input type="text" class="input-text" id="fullName" placeholder="Фамилия Имя" onblur="validateFullName()" onclick="changeInputBackground(this)">
+                <div class="status" id="fullNameStatus"></div>
+            </div>
+            <div class="text-group1">
+                <input type="text" class="input-text" id="login" placeholder="Логин" onblur="validateLogin()" onclick="changeInputBackground(this)">
+                <div class="status" id="loginStatus"></div>
+            </div>
+            <div class="text-group1">
+                <input type="text" class="input-text" id="orderCode" placeholder="Код заказа (16 цифр)" onblur="validateOrderCode()" onclick="changeInputBackground(this)">
+                <div class="status" id="orderCodeStatus"></div>
+            </div>
+            <div class="text-group1">
+                <input type="password" class="input-text" id="password" placeholder="Пароль" onblur="validatePassword()" onclick="changeInputBackground(this)">
+                <div class="status" id="passwordStatus"></div>
+            </div>
+            <div class="text-group1">
+                <input type="password" class="input-text" id="confirmPassword" placeholder="Подтвердите пароль" onblur="validateConfirmPassword()" onclick="changeInputBackground(this)">
+                <div class="status" id="confirmPasswordStatus"></div>
+            </div> 
+            <button class="check-button" onclick="submitForm()">
+                Отправить заказ
+            </button>
+            <div id="orderResult" class="order-result"></div>
+        </div>
+    </section>
+    <section class="header2">
+        <div class="container">
+            <h2 class="header-title1 anim">
+                Форма заказа обратного звонка
+            </h2>
+            <form>
+                <div class="box-text">
+                    <input type="text" name="name" id="name" value="" placeholder="Имя" required minlength="2" maxlength="50" pattern="[A-Za-zА-Яа-яЁё\s\-]+" title="Имя содержит только буквы">
+                </div>
+                <div class="box-text1">
+                    <input type="text" name="email" id="email" value="" placeholder="Введите свой E-mail. Пример: name@domain.com" required pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]+" title="Email должен содержать @ и точку и нужно использовать только латиницу">
+                </div>
+                <div class="box-text1">
+                    <input type="text" name="tel" id="tel" value="" placeholder="Телефон" minlength="10" maxlength="12" required pattern="[\+]?[0-9\s\-\(\)]+">
+                </div>
+                <div class="box-text1">
+                    <input type="text" name="whatabout" id="whatabout" value="" placeholder="Какая тема Вас интересует?" required minlength="5" maxlength="500">
+                </div>
+                <div class="button-container">
+                    <button type="submit" class="submit-button">
+                        Отправить вопрос!
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <section class="header3">
+        <div class="container1">
+            <p class="allsaved-text">
+                &#9400 Все на этом сайте защищено
+            </p>
+        </div>
+    </section>
+</body>
+</html>
